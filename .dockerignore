@@ -1,0 +1,8 @@
+.git
+infra/dumps
+infra/.env
+**/node_modules
+ANOTAÇÕES
+LÓGICAS
+SERVERS IMPRESSÃO
+*.md
