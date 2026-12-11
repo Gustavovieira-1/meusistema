@@ -2221,7 +2221,7 @@ input.input-money::-webkit-inner-spin-button {
                     <button onclick="impTestar()" style="background:#16a34a; border:none; color:white; padding:8px 16px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; gap:6px;">
                         <i class="fas fa-print"></i> Imprimir Teste
                     </button>
-                    <a id="imp-btn-baixar" href="https://oijcggqfcgjkgcaymjqx.supabase.co/storage/v1/object/sign/downloads/server.exe?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV85MTdlOTE2Yi04ODdiLTQ0NmUtOWRiOC1kMDBkN2FjMDE5NDQiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJkb3dubG9hZHMvc2VydmVyLmV4ZSIsImlhdCI6MTc3MzI2MjMyNywiZXhwIjo0OTI2ODYyMzI3fQ.N-P_CR8_K7Q9mNgOSBklqUeG-eTjBxywxOUXsPrTZ94" download style="background:#e30613; border:none; color:white; padding:8px 16px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; gap:6px; text-decoration:none;">
+                    <a id="imp-btn-baixar" href="/downloads/server.exe" download style="background:#e30613; border:none; color:white; padding:8px 16px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; gap:6px; text-decoration:none;">
                         <i class="fas fa-download"></i> Baixar .exe
                     </a>
 
@@ -7768,8 +7768,8 @@ function filtrarClientes(termo) {
 // ════════════════════════════════════════════════════════════
 // SUPABASE — cliente e helpers
 // ════════════════════════════════════════════════════════════
-const SUPA_URL = 'https://oijcggqfcgjkgcaymjqx.supabase.co';
-const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9pamNnZ3FmY2dqa2djYXltanF4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI3NDE0NzcsImV4cCI6MjA4ODMxNzQ3N30.URV7NROQ0wAGG_GzrS2yn2Kksxaefy4v4JJ49yRW51A';
+const SUPA_URL = 'https://zira.novadigitall.com.br';
+const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InppcmEiLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwiaWF0IjoxNzk2Njc4NjQwLCJleHAiOjIxMTIwMzg2NDB9.X0GKL_0Scr_9y98UCSKBgUiQSN3FYh6oWkeNoQ0CQJ0';
 let REST_ID    = null;   // preenchido após login
 let SUPA_TOKEN = null;   // JWT do usuário logado
 
@@ -8264,7 +8264,7 @@ function tocarSomNotificacao() {
     countRepeticoes = 0;
     
     // Carregar o arquivo de som
-audio.src = 'https://oijcggqfcgjkgcaymjqx.supabase.co/storage/v1/object/sign/Audios/som-notificacao%20(1).mp3?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV85MTdlOTE2Yi04ODdiLTQ0NmUtOWRiOC1kMDBkN2FjMDE5NDQiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJBdWRpb3Mvc29tLW5vdGlmaWNhY2FvICgxKS5tcDMiLCJpYXQiOjE3NzI4MzMxNzUsImV4cCI6MTgwNDM2OTE3NX0.oJmUOy-JBiQbkSK3r3NsdBW0Cx6ReUs9fgwEDhTuWZA';    
+audio.src = '/som-notificacao.mp3';    
     // Quando terminar de tocar, tocar novamente (segunda vez) se for a primeira
     audio.onended = function() {
         countRepeticoes++;
@@ -11312,7 +11312,7 @@ async function cfgAlterarSenha() {
 <script>
 function irParaPlanos() {
     const rid = REST_ID || '';
-    window.open('https://zirafood.com.br/planos?rid=' + rid, '_blank');
+    window.open((location.origin || 'https://zira.novadigitall.com.br') + '/planos?rid=' + rid, '_blank');
 }
 // DevTools liberado para diagnóstico
 </script>

@@ -1641,14 +1641,14 @@ ON CONFLICT (id) DO NOTHING;</pre>
 // ══════════════════════════════════════════════════════════════
 // CONFIGURAÇÃO
 // ══════════════════════════════════════════════════════════════
-const SA_URL  = 'https://oijcggqfcgjkgcaymjqx.supabase.co';
-const SA_KEY  = 'sb_publishable_XtEWScp1E8Nfs2Oujdp93Q_Q59CSihV';
+const SA_URL  = 'https://zira.novadigitall.com.br';
+const SA_KEY  = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InppcmEiLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwiaWF0IjoxNzk2Njc4NjQwLCJleHAiOjIxMTIwMzg2NDB9.X0GKL_0Scr_9y98UCSKBgUiQSN3FYh6oWkeNoQ0CQJ0';
 const SA_ROLE = 'superadmin';
 
 // ⚠️ SERVICE ROLE KEY — necessária para criar usuários sem confirmação de e-mail
 // Obtenha em: Supabase → Project Settings → API → service_role (secret)
 // NUNCA exponha essa chave em site público. Use Edge Function em produção.
-const SA_SERVICE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9pamNnZ3FmY2dqa2djYXltanF4Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3Mjc0MTQ3NywiZXhwIjoyMDg4MzE3NDc3fQ.hmY5Z4nIPefMUq-Q0AlBgRWzqhnEm18CVHqXwpOdO-E';
+const SA_SERVICE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InppcmEiLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwiaWF0IjoxNzk2Njc4NjQwLCJleHAiOjIxMTIwMzg2NDB9.X0GKL_0Scr_9y98UCSKBgUiQSN3FYh6oWkeNoQ0CQJ0';
 
 let SA_TOKEN   = null;
 let _restaurantes = [];
@@ -2525,7 +2525,7 @@ async function saEntrarComoAdmin(email, senha, slug) {
     }
     try {
         toast('Autenticando...');
-        const res = await fetch('https://oijcggqfcgjkgcaymjqx.supabase.co/auth/v1/token?grant_type=password', {
+        const res = await fetch('https://zira.novadigitall.com.br/auth/v1/token?grant_type=password', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'apikey': SA_KEY },
             body: JSON.stringify({ email, password: senha })
@@ -2534,7 +2534,7 @@ async function saEntrarComoAdmin(email, senha, slug) {
         if (!data.access_token) { toast('Credenciais inválidas — verifique a senha cadastrada.', false); return; }
 
         // Busca restaurante_id no formato correto
-        const uRes = await fetch('https://oijcggqfcgjkgcaymjqx.supabase.co/rest/v1/usuarios?select=restaurante_id,nome,role&email=eq.' + encodeURIComponent(email) + '&limit=1', {
+        const uRes = await fetch('https://zira.novadigitall.com.br/rest/v1/usuarios?select=restaurante_id,nome,role&email=eq.' + encodeURIComponent(email) + '&limit=1', {
             headers: { 'apikey': SA_KEY, 'Authorization': 'Bearer ' + data.access_token }
         });
         const uData = await uRes.json();
@@ -2552,7 +2552,7 @@ async function saEntrarComoAdmin(email, senha, slug) {
             salvoEm:       Date.now()
         }));
 
-        window.open('https://zirafood.com.br/admin', '_blank');
+        window.open('https://zira.novadigitall.com.br/admin', '_blank');
         toast('✓ Abrindo painel de ' + (slug || email));
     } catch(e) { toast('Erro: ' + e.message, false); }
 }
@@ -3136,8 +3136,8 @@ function cpHTMLSemTabela() {
           <button class="btn-primary" style="width:auto;padding:10px 20px;" onclick="cpCopiarSQL()">
             <i class="fas fa-copy"></i> Copiar SQL
           </button>
-          <a href="https://supabase.com/dashboard" target="_blank" class="btn-secondary" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;">
-            <i class="fas fa-external-link-alt"></i> Abrir Supabase
+          <a href="https://zira.novadigitall.com.br/superadmin" class="btn-secondary" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;">
+            <i class="fas fa-external-link-alt"></i> Abrir painel
           </a>
           <button class="btn-secondary" onclick="cpCarregar()">
             <i class="fas fa-rotate-right"></i> Verificar novamente
